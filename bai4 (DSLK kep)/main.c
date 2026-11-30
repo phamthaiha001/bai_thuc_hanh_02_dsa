@@ -8,7 +8,7 @@ typedef struct    {
     	int masv;
     	float d1, d2, d3;
 }Data;
-typedef struct tagNode    {
+typedef struct tagNode{
     	Data infor;
     	struct tagNode *next, *prev;
 }Node;
@@ -49,7 +49,7 @@ void insert_Head(DList *L, Data x) //Chen thong tin vao nut dau danh sach
     			L->pTail = pp;
     		}  	
         else {
-			L->pHead->prev = pp;
+			L->pHead->prev = pp; //Ket noi truoc sau
     		pp->next = L->pHead;
     		L->pHead = pp;
     		}
@@ -84,7 +84,6 @@ void insert_After(DList *L, Node *q,Data x){ //Chen thong tin vao sau mot phan t
 		pp->next = q->next;
 		q->next->prev = pp;
 		q->next = pp;
-		q->prev = pp;
 		pp->prev = q;
 		if(q==L->pTail){
 			L->pTail = pp;
@@ -227,7 +226,7 @@ void nhap(Data *x){
     }
 }
 void in(Data x){
-    printf("Ten: %s, Ma: %d, Diem 1: %.2f, Diem 2: %.2f, Diem 2: %.2f\n", 
+    printf("Ten: %s, Ma: %d, Diem 1: %.2f, Diem 2: %.2f, Diem 3: %.2f\n", 
             x.hoten, x.masv, x.d1, x.d2, x.d3);
 }
 void processList(DList L){
@@ -235,6 +234,13 @@ void processList(DList L){
     while( pp != NULL ){
         	in(pp->infor); //in dữ liệu trong node 
         	pp = pp->next;
+    	}
+}
+void processList_prev(DList L){
+    Node *pp = L.pTail;
+    while( pp != NULL ){
+        	in(pp->infor); //in dữ liệu trong node 
+        	pp = pp->prev;
     	}
 }
 /////////////////////////////////////////
@@ -257,7 +263,8 @@ int main(){
 		printf("\n8: Xoa nut o sau mot nut khac");
 		printf("\n9: Xoa theo ma sv");
 		printf("\n10: Tim thong tin sinh vien theo ten");
-		printf("\n11: Duyet ds");
+		printf("\n11: Duyet ds next");
+		printf("\n12: Duyet ds prev");
 	    printf("\n0: Thoat");
 	    printf("\nMoi ban chon: ");
 		printf("____________________________________________\n");
@@ -345,7 +352,10 @@ int main(){
 				break;
             case 11: 
                 processList(L);
-                break;   
+                break;
+			case 12: 
+                processList_prev(L);
+                break;      
             case 0: 
                 printf("It's high noon\n");
 	            kt = 1;
