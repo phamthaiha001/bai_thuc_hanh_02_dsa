@@ -221,7 +221,7 @@ void sx_theo_ma(LList L){
 }
 Node* timkiemtheoten(LList L, char x[30]){
 	for(Node *i = L.pHead; i!=NULL; i=i->link){
-		if(strcmp(i->infor.hoten,x) == 0){
+		if(strcmp(i->infor.hoten,x)== 0){
 			return i;
 		}
 	}
@@ -244,7 +244,7 @@ void nhap(Data *x){
     }
 }
 void in(Data x){
-    printf("Ten: %s, Ma: %d, Diem 1: %.2f, Diem 2: %.2f, Diem 3: %.2f\n", 
+    printf("Ten: %s, Ma: %d, Diem 1: %.2f, Diem 2: %.2f, Diem 2: %.2f\n", 
             x.hoten, x.masv, x.d1, x.d2, x.d3);
 }
 void processList(LList L){
@@ -367,7 +367,6 @@ int main(){
 				else{
 					in(vt->infor);
 				}
-				break;
             case 13: 
                 processList(L);
                 break;   
